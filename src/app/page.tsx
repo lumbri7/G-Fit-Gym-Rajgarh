@@ -1,4 +1,3 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle2, Star, Users, Award, Zap, Dumbbell } from 'lucide-react';
@@ -24,7 +23,7 @@ export default function Home() {
                 Unlock Your <span className="text-primary italic">Peak Performance</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-lg leading-relaxed">
-                Join GymFit Connect and experience a revolutionary approach to fitness. Professional trainers, elite equipment, and AI-driven workout plans.
+                Join G-Fit and experience a revolutionary approach to fitness. Professional trainers, elite equipment, and AI-driven workout plans.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/signup">
@@ -57,7 +56,7 @@ export default function Home() {
                 {heroImg?.imageUrl ? (
                   <Image
                     src={heroImg.imageUrl}
-                    alt={heroImg.description || 'GymFit Connect Hero'}
+                    alt={heroImg.description || 'G-Fit Hero'}
                     fill
                     className="object-cover"
                     data-ai-hint={heroImg.imageHint || 'modern gym'}
@@ -135,7 +134,7 @@ export default function Home() {
               </div>
             </div>
             <div className="space-y-8">
-              <h2 className="text-4xl lg:text-5xl">Why Choose GymFit Connect?</h2>
+              <h2 className="text-4xl lg:text-5xl">Why Choose G-Fit?</h2>
               <div className="space-y-6">
                 {[
                   { title: "Expert Guidance", desc: "Our trainers are certified professionals with years of experience." },
@@ -164,7 +163,7 @@ export default function Home() {
           <h2 className="text-4xl mb-16">Results That Speak for Themselves</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { name: "John Doe", role: "Member for 2 years", text: "GymFit Connect changed my life. The trainers are world-class and the atmosphere is so motivating!" },
+              { name: "John Doe", role: "Member for 2 years", text: "G-Fit changed my life. The trainers are world-class and the atmosphere is so motivating!" },
               { name: "Sarah Smith", role: "Athlete", text: "The elite equipment here is unmatched. It's the perfect place for anyone serious about their training." },
               { name: "Alex Johnson", role: "Member for 6 months", text: "The AI workout recommender helped me stay consistent even on days when I felt unmotivated." }
             ].map((test, idx) => (

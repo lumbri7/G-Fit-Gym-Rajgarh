@@ -1,11 +1,10 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import {Navbar} from '@/components/navbar';
 import {Toaster} from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'GymFit Connect | Professional Fitness Solutions',
+  title: 'G-Fit | Professional Fitness Solutions',
   description: 'Elevate your fitness journey with expert trainers and modern facilities.',
 };
 
@@ -29,7 +28,7 @@ export default function RootLayout({
         <footer className="bg-card py-12 border-t">
           <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4">
-              <h3 className="font-headline text-xl text-primary">GymFit Connect</h3>
+              <h3 className="font-headline text-xl text-primary">G-Fit</h3>
               <p className="text-muted-foreground text-sm">Empowering your fitness journey through professional coaching and state-of-the-art facilities.</p>
             </div>
             <div>
@@ -53,11 +52,11 @@ export default function RootLayout({
             <div>
               <h4 className="font-semibold mb-4">Connect</h4>
               <p className="text-sm text-muted-foreground mb-4">123 Fitness Ave, Gym City, GC 54321</p>
-              <p className="text-sm text-muted-foreground">hello@gymfitconnect.com</p>
+              <p className="text-sm text-muted-foreground">hello@g-fit.com</p>
             </div>
           </div>
           <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} GymFit Connect. All rights reserved.
+            © {new Date().getFullYear()} G-Fit. All rights reserved.
           </div>
         </footer>
         <Toaster />

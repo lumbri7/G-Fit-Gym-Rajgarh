@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from 'next/link';
@@ -15,7 +14,7 @@ export default function SignupPage() {
           <div className="mx-auto w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white">
             <Dumbbell className="h-6 w-6" />
           </div>
-          <CardTitle className="text-3xl font-headline">Join GymFit Connect</CardTitle>
+          <CardTitle className="text-3xl font-headline">Join G-Fit</CardTitle>
           <CardDescription>Start your fitness transformation today.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

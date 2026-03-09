@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -10,7 +9,7 @@ export default function GalleryPage() {
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-5xl font-headline">Gallery</h1>
-          <p className="text-lg text-muted-foreground">Explore our world-class facilities and the vibrant atmosphere of GymFit Connect.</p>
+          <p className="text-lg text-muted-foreground">Explore our world-class facilities and the vibrant atmosphere of G-Fit.</p>
         </div>
 
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">

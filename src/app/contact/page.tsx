@@ -1,4 +1,3 @@
-
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +19,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
                 { icon: <Phone className="h-6 w-6" />, title: "Call Us", content: "+1 (555) 000-0000" },
-                { icon: <Mail className="h-6 w-6" />, title: "Email Us", content: "hello@gymfit.com" },
+                { icon: <Mail className="h-6 w-6" />, title: "Email Us", content: "hello@g-fit.com" },
                 { icon: <MapPin className="h-6 w-6" />, title: "Visit Us", content: "123 Fitness Ave, Gym City" },
                 { icon: <Clock className="h-6 w-6" />, title: "Open Hours", content: "Mon-Sun: 5am - 11pm" }
               ].map((item, idx) => (

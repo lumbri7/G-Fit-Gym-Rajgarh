@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -26,7 +25,7 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <Dumbbell className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold tracking-tighter">GymFit<span className="text-primary">Connect</span></span>
+          <span className="font-headline text-xl font-bold tracking-tighter">G<span className="text-primary">-Fit</span></span>
         </Link>
 
         {/* Desktop Nav */}
