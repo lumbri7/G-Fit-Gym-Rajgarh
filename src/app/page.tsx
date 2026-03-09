@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, CheckCircle2, Star, Users, Award, Zap } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Star, Users, Award, Zap, Dumbbell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -53,14 +53,19 @@ export default function Home() {
             <div className="relative">
               <div className="absolute -top-12 -right-12 w-64 h-64 bg-accent/20 rounded-full blur-3xl"></div>
               <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border aspect-[4/3]">
-                <Image
-                  src={heroImg?.imageUrl || ''}
-                  alt={heroImg?.description || ''}
-                  fill
-                  className="object-cover"
-                  data-ai-hint="modern gym"
-                />
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border aspect-[4/3] bg-muted flex items-center justify-center">
+                {heroImg?.imageUrl ? (
+                  <Image
+                    src={heroImg.imageUrl}
+                    alt={heroImg.description || 'GymFit Connect Hero'}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={heroImg.imageHint || 'modern gym'}
+                    priority
+                  />
+                ) : (
+                  <Dumbbell className="h-24 w-24 text-primary/20" />
+                )}
               </div>
             </div>
           </div>
@@ -113,18 +118,18 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4 pt-12">
-                <div className="rounded-2xl overflow-hidden aspect-[4/5] relative">
+                <div className="rounded-2xl overflow-hidden aspect-[4/5] relative bg-muted">
                   <Image src="https://picsum.photos/seed/fit1/400/500" alt="Training" fill className="object-cover" />
                 </div>
-                <div className="rounded-2xl overflow-hidden aspect-square relative">
+                <div className="rounded-2xl overflow-hidden aspect-square relative bg-muted">
                   <Image src="https://picsum.photos/seed/fit2/400/400" alt="Equipment" fill className="object-cover" />
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="rounded-2xl overflow-hidden aspect-square relative">
+                <div className="rounded-2xl overflow-hidden aspect-square relative bg-muted">
                   <Image src="https://picsum.photos/seed/fit3/400/400" alt="Yoga" fill className="object-cover" />
                 </div>
-                <div className="rounded-2xl overflow-hidden aspect-[4/5] relative">
+                <div className="rounded-2xl overflow-hidden aspect-[4/5] relative bg-muted">
                   <Image src="https://picsum.photos/seed/fit4/400/500" alt="Cardio" fill className="object-cover" />
                 </div>
               </div>

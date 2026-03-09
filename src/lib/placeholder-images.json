@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-gym",
+      "description": "Modern gym interior with equipment",
+      "imageUrl": "https://picsum.photos/seed/gym1/1200/800",
+      "imageHint": "modern gym"
+    },
+    {
+      "id": "trainer-1",
+      "description": "Professional fitness trainer smiling",
+      "imageUrl": "https://picsum.photos/seed/trainer1/400/500",
+      "imageHint": "fitness trainer"
+    },
+    {
+      "id": "trainer-2",
+      "description": "Female fitness coach during workout",
+      "imageUrl": "https://picsum.photos/seed/trainer2/400/500",
+      "imageHint": "female trainer"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Yoga class in progress",
+      "imageUrl": "https://picsum.photos/seed/yoga/600/400",
+      "imageHint": "yoga class"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Weightlifting area",
+      "imageUrl": "https://picsum.photos/seed/weights/600/400",
+      "imageHint": "weightlifting gym"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Swimming pool area",
+      "imageUrl": "https://picsum.photos/seed/pool/600/400",
+      "imageHint": "gym pool"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Cardio machines row",
+      "imageUrl": "https://picsum.photos/seed/cardio/600/400",
+      "imageHint": "cardio equipment"
+    }
+  ]
 }
