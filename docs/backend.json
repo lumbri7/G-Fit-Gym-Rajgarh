@@ -1,0 +1,693 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user account within the GymFit Connect application, including members and administrators. Authentication data like passwords are managed externally.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for login and communication.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the system (e.g., 'member', 'admin')."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "The date and time when the user registered.",
+          "format": "date-time"
+        },
+        "lastLoginDate": {
+          "type": "string",
+          "description": "The date and time of the user's last login.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "role",
+        "registrationDate"
+      ]
+    },
+    "MembershipPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MembershipPlan",
+      "type": "object",
+      "description": "Defines different types of gym membership plans available to users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MembershipPlan entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the membership plan (e.g., 'Basic', 'Premium', 'VIP')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the membership plan."
+        },
+        "price": {
+          "type": "number",
+          "description": "The cost of the membership plan."
+        },
+        "durationInMonths": {
+          "type": "number",
+          "description": "The duration of the membership plan in months."
+        },
+        "features": {
+          "type": "array",
+          "description": "A list of features included with this membership plan.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates if the membership plan is currently active and available for purchase."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "durationInMonths",
+        "features",
+        "isActive"
+      ]
+    },
+    "UserMembership": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserMembership",
+      "type": "object",
+      "description": "Records a specific user's subscription to a membership plan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserMembership entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who owns this membership. (Relationship: User 1:N UserMembership)"
+        },
+        "membershipPlanId": {
+          "type": "string",
+          "description": "Reference to the MembershipPlan subscribed to. (Relationship: MembershipPlan 1:N UserMembership)"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The date and time when the membership started.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The date and time when the membership is set to expire.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the membership (e.g., 'active', 'pending', 'cancelled', 'expired')."
+        },
+        "autoRenew": {
+          "type": "boolean",
+          "description": "Indicates if the membership is set to automatically renew."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "membershipPlanId",
+        "startDate",
+        "endDate",
+        "status",
+        "autoRenew"
+      ]
+    },
+    "Trainer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Trainer",
+      "type": "object",
+      "description": "Represents a gym trainer with their professional profile and specializations.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Trainer entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Optional reference to a User account if the trainer also has a system login. (Relationship: User 0..1:N Trainer)"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The trainer's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The trainer's last name."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or description of the trainer."
+        },
+        "specializations": {
+          "type": "array",
+          "description": "A list of fitness specializations the trainer possesses (e.g., 'Weightlifting', 'Yoga').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL to the trainer's profile picture.",
+          "format": "uri"
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "The trainer's professional contact email address.",
+          "format": "email"
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "The trainer's professional contact phone number."
+        },
+        "experienceYears": {
+          "type": "number",
+          "description": "The number of years of professional experience the trainer has."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Indicates if the trainer should be featured on the homepage or in prominent sections."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "bio",
+        "specializations",
+        "profileImageUrl",
+        "contactEmail",
+        "experienceYears",
+        "isFeatured"
+      ]
+    },
+    "GalleryImage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GalleryImage",
+      "type": "object",
+      "description": "Represents an image displayed in the gym's public gallery.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GalleryImage entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title or caption for the gallery image."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the image content."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL where the image file is stored.",
+          "format": "uri"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category the image belongs to (e.g., 'Facilities', 'Events', 'Members')."
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "The date and time when the image was uploaded.",
+          "format": "date-time"
+        },
+        "uploadedByUserId": {
+          "type": "string",
+          "description": "Reference to the User who uploaded the image. (Relationship: User 1:N GalleryImage)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "imageUrl",
+        "category",
+        "uploadDate",
+        "uploadedByUserId"
+      ]
+    },
+    "WorkoutClass": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkoutClass",
+      "type": "object",
+      "description": "Defines a type of workout class offered by the gym.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkoutClass entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the class (e.g., 'Spin Class', 'Yoga Flow', 'HIIT')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the class, including its focus and benefits."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the class (e.g., 'Beginner', 'Intermediate', 'Advanced')."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "The estimated duration of the class in minutes."
+        },
+        "maxCapacity": {
+          "type": "number",
+          "description": "The maximum number of attendees allowed for this class."
+        },
+        "targetMuscles": {
+          "type": "array",
+          "description": "A list of muscle groups primarily targeted by this class.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "difficulty",
+        "durationMinutes",
+        "maxCapacity",
+        "targetMuscles"
+      ]
+    },
+    "ClassSchedule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ClassSchedule",
+      "type": "object",
+      "description": "Represents a specific instance of a workout class at a given date, time, and location.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ClassSchedule entity."
+        },
+        "classId": {
+          "type": "string",
+          "description": "Reference to the WorkoutClass this schedule instance is for. (Relationship: WorkoutClass 1:N ClassSchedule)"
+        },
+        "trainerId": {
+          "type": "string",
+          "description": "Reference to the Trainer leading this specific class instance. (Relationship: Trainer 1:N ClassSchedule)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The start date and time for this class instance.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The end date and time for this class instance.",
+          "format": "date-time"
+        },
+        "roomLocation": {
+          "type": "string",
+          "description": "The physical location or room where the class will be held."
+        },
+        "enrolledUserIds": {
+          "type": "array",
+          "description": "References to Users enrolled in this class instance. (Relationship: User N:N ClassSchedule)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "classId",
+        "trainerId",
+        "startTime",
+        "endTime",
+        "roomLocation"
+      ]
+    },
+    "WorkoutRoutine": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkoutRoutine",
+      "type": "object",
+      "description": "Defines a structured workout routine, often composed of multiple exercises, potentially recommended by AI.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkoutRoutine entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the workout routine (e.g., 'Full Body Strength', 'Cardio Blast')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the workout routine."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the routine (e.g., 'Beginner', 'Intermediate', 'Advanced')."
+        },
+        "targetGoals": {
+          "type": "array",
+          "description": "A list of fitness goals this routine helps achieve (e.g., 'Strength', 'Weight Loss', 'Endurance').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "estimatedDurationMinutes": {
+          "type": "number",
+          "description": "The estimated total duration of the routine in minutes."
+        },
+        "workoutExerciseIds": {
+          "type": "array",
+          "description": "References to Exercise entities included in this routine. (Relationship: Exercise N:N WorkoutRoutine)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Optional reference to the User (admin or trainer) who created this routine. (Relationship: User 1:N WorkoutRoutine)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "difficulty",
+        "targetGoals",
+        "estimatedDurationMinutes",
+        "workoutExerciseIds"
+      ]
+    },
+    "Exercise": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Exercise",
+      "type": "object",
+      "description": "Describes a single physical exercise with details for instruction and categorization.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Exercise entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The common name of the exercise (e.g., 'Bench Press', 'Squat', 'Plank')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of how to perform the exercise."
+        },
+        "instructionImageUrl": {
+          "type": "string",
+          "description": "URL to an image or video demonstrating the exercise.",
+          "format": "uri"
+        },
+        "muscleGroup": {
+          "type": "string",
+          "description": "The primary muscle group targeted by this exercise (e.g., 'Chest', 'Quads', 'Core')."
+        },
+        "equipmentNeeded": {
+          "type": "array",
+          "description": "A list of equipment required to perform the exercise.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the exercise (e.g., 'Beginner', 'Intermediate', 'Advanced')."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "muscleGroup",
+        "difficulty"
+      ]
+    },
+    "ContactMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactMessage",
+      "type": "object",
+      "description": "Stores messages submitted through the gym's contact form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactMessage entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the person who submitted the message."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the sender.",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject line of the message."
+        },
+        "message": {
+          "type": "string",
+          "description": "The full content of the message."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date and time when the message was submitted.",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates if the message has been viewed by an administrator."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "subject",
+        "message",
+        "submissionDate",
+        "isRead"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores individual user profiles. Access is restricted to the user themselves or administrators.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/admin_roles/{adminId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "A collection used solely for role-based access control. A document's existence in this collection grants 'admin' privileges to the corresponding user ID, enabling efficient authorization checks.",
+          "params": [
+            {
+              "name": "adminId",
+              "description": "The unique identifier of the user who is an administrator."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/membershipPlans/{membershipPlanId}",
+        "definition": {
+          "entityName": "MembershipPlan",
+          "schema": {
+            "$ref": "#/backend/entities/MembershipPlan"
+          },
+          "description": "Defines global membership plans. These are publicly readable for users to browse, and fully manageable by administrators.",
+          "params": [
+            {
+              "name": "membershipPlanId",
+              "description": "The unique identifier for a specific membership plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userMemberships/{userMembershipId}",
+        "definition": {
+          "entityName": "UserMembership",
+          "schema": {
+            "$ref": "#/backend/entities/UserMembership"
+          },
+          "description": "Records specific user subscriptions to membership plans. Users can read their own memberships, while administrators have full management access. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userMembershipId",
+              "description": "The unique identifier for a user's specific membership record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trainers/{trainerId}",
+        "definition": {
+          "entityName": "Trainer",
+          "schema": {
+            "$ref": "#/backend/entities/Trainer"
+          },
+          "description": "Stores profiles of gym trainers. Publicly readable for display, and fully manageable by administrators. If a trainer has a linked user account, they can manage their own profile. Includes optional denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "trainerId",
+              "description": "The unique identifier for a specific trainer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/galleryImages/{imageId}",
+        "definition": {
+          "entityName": "GalleryImage",
+          "schema": {
+            "$ref": "#/backend/entities/GalleryImage"
+          },
+          "description": "Manages images for the gym's public gallery. Publicly readable, and fully manageable by administrators. The user who uploaded the image can also manage their own images. Includes denormalized 'uploadedByUserId' for authorization independence.",
+          "params": [
+            {
+              "name": "imageId",
+              "description": "The unique identifier for a specific gallery image."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/workoutClasses/{classId}",
+        "definition": {
+          "entityName": "WorkoutClass",
+          "schema": {
+            "$ref": "#/backend/entities/WorkoutClass"
+          },
+          "description": "Defines various workout classes offered by the gym. Publicly readable for users to browse, and fully manageable by administrators.",
+          "params": [
+            {
+              "name": "classId",
+              "description": "The unique identifier for a specific workout class."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/classSchedules/{scheduleId}",
+        "definition": {
+          "entityName": "ClassSchedule",
+          "schema": {
+            "$ref": "#/backend/entities/ClassSchedule"
+          },
+          "description": "Represents specific instances of workout classes with dates, times, and locations. Publicly readable for enrollment. Users can read classes they are enrolled in. Fully manageable by administrators. Includes denormalized 'enrolledUserIds' array for authorization independence.",
+          "params": [
+            {
+              "name": "scheduleId",
+              "description": "The unique identifier for a specific class schedule instance."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/workoutRoutines/{routineId}",
+        "definition": {
+          "entityName": "WorkoutRoutine",
+          "schema": {
+            "$ref": "#/backend/entities/WorkoutRoutine"
+          },
+          "description": "Stores predefined workout routines. Publicly readable. Admins can manage all routines, and the user who created a routine (e.g., a trainer) can manage their own. Includes optional denormalized 'createdByUserId' for authorization independence.",
+          "params": [
+            {
+              "name": "routineId",
+              "description": "The unique identifier for a specific workout routine."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/exercises/{exerciseId}",
+        "definition": {
+          "entityName": "Exercise",
+          "schema": {
+            "$ref": "#/backend/entities/Exercise"
+          },
+          "description": "Describes individual exercises with instructions and categorization. Publicly readable, and fully manageable by administrators.",
+          "params": [
+            {
+              "name": "exerciseId",
+              "description": "The unique identifier for a specific exercise."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contactMessages/{messageId}",
+        "definition": {
+          "entityName": "ContactMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ContactMessage"
+          },
+          "description": "Stores messages submitted via the contact form. Any user can create a message. Only administrators can read, update, or delete these messages.",
+          "params": [
+            {
+              "name": "messageId",
+              "description": "The unique identifier for a specific contact message."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed with a strong emphasis on authorization independence, structural segregation, and predictable access patterns to ensure robust security rules and efficient query performance, especially crucial for an admin panel. \n\n**Authorization Independence (CRITICAL):** This principle is paramount. Instead of relying on `get()` calls in security rules to check parent document attributes, authorization-relevant fields are denormalized directly into the child or target document. \n*   For `UserMembership` documents, the `userId` of the member is stored within each document in `/userMemberships/{userMembershipId}`. This allows a user to directly read their own membership by checking `request.auth.uid == resource.data.userId` without performing a `get()` on a parent user document. \n*   Similarly, `Trainer` documents include an optional `userId` (`resource.data.userId`) to enable trainers to manage their own profiles securely. \n*   `GalleryImage` documents store `uploadedByUserId` to grant the uploader direct ownership and modification rights. \n*   `ClassSchedule` documents include an `enrolledUserIds` array, allowing users to efficiently verify their enrollment in a class (`request.auth.uid in resource.data.enrolledUserIds`). \n*   `WorkoutRoutine` documents include `createdByUserId` to enable creators (trainers/admins) to manage their routines.\nThis denormalization ensures that security rules are atomic, easily debuggable, and do not introduce performance bottlenecks associated with cross-document reads, which are not permitted in batched writes or transactions.\n\n**Structural Segregation & QAPs (Rules are not Filters):** Collections are designed to have a homogeneous security posture, simplifying security rules and enabling Queryable Access Patterns (QAPs).\n*   **Public Collections:** Collections like `/membershipPlans`, `/trainers`, `/workoutClasses`, `/workoutRoutines`, `/exercises`, and `/galleryImages` are generally publicly readable. This allows `list` operations without requiring complex security rule filters, as all documents in these collections are meant to be visible. Admins have full read/write access to these.\n*   **User-Specific & Enforceable QAPs:**\n    *   `/users/{userId}`: Access is restricted to the specific `userId` or administrators. Users can only read/write their own profile (`request.auth.uid == userId`).\n    *   `/userMemberships/{userMembershipId}`: Users can only read their own memberships. This requires clients to query with `where('userId', '==', request.auth.uid)`. The security rules will enforce this filter, ensuring users only retrieve their permitted documents during `list` operations (adhering to QAPs).\n    *   `/classSchedules/{scheduleId}`: Users can read classes they are enrolled in. Clients must query with `where('enrolledUserIds', 'array-contains', request.auth.uid)`. The rules will enforce this query constraint, satisfying QAPs.\n    *   For collections like `/trainers`, `/galleryImages`, and `/workoutRoutines`, where creators/owners might update their own content, any `list` operation by a creator aiming to find *their* documents would similarly be required to use a `where` clause on the denormalized `userId` or `createdByUserId` field, which rules would enforce.\n*   **Admin-Only Collection:** `/contactMessages/{messageId}` is designed for admin-exclusive read/write access. Any authenticated user (or unauthenticated for creation) can create a message, but only administrators can view or manage them. This ensures clear segregation of sensitive data. \n*   **Role-Based Access Control (DBAC):** The `/admin_roles/{adminId}` collection is used for DBAC. The mere existence of a document in this collection for a given `request.auth.uid` grants administrative privileges. This pattern is highly efficient and secure for role checks in security rules (e.g., `exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))`).\n\nThis architecture minimizes rule complexity by moving authorization logic into the data structure itself and leveraging Firestore's native query filtering capabilities in conjunction with strict security rules."
+  }
+}

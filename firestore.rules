@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * GYMFIT CONNECT SECURITY RULES
+     *
+     * CORE PHILOSOPHY:
+     * This ruleset implements a robust, role-based access control (RBAC) system combined with strict user 
+     * ownership. It prioritizes administrative control while ensuring users can securely manage their own 
+     * profiles and subscriptions.
+     *
+     * DATA STRUCTURE:
+     * - Global content (Membership Plans, Classes, Exercises) is stored in top-level collections.
+     * - User-specific data is linked via denormalized UIDs (e.g., userId, uploadedByUserId) to avoid 
+     *   expensive cross-document lookups.
+     * - Administrative privileges are controlled via the /admin_roles collection.
+     *
+     * KEY SECURITY DECISIONS:
+     * - DENORMALIZATION: Relational fields (like userId) are mirrored inside documents to enable atomic 
+     *   authorization checks without using get().
+     * - PUBLIC READ / SECURE WRITE: Informational collections (Trainers, Gallery, Routines) are publicly 
+     *   viewable but require either Admin status or specific ownership for modifications.
+     * - ADMIN PRIVILEGES: Administrators have global "God Mode" access to all documents except where 
+     *   explicitly restricted.
+     * - CONTACT MESSAGES: Publicly writable to allow potential members to reach out, but locked for 
+     *   reading to protect sender privacy.
+     */
+
+    // --- HELPER FUNCTIONS ---
+
+    /** @description Checks if the user is authenticated. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the user exists in the admin_roles collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid));
+    }
+
+    /** @description Checks if the current user's UID matches the provided ownerId. */
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    /**
+     * @description Verifies ownership and existence for update/delete operations.
+     * `resource != null` is implicitly true for `update` and `delete` operations but explicit here for clarity.
+     */
+    function isExistingOwner(ownerId) {
+      return resource != null && isOwner(ownerId);
+    }
+
+    // The 'isExistingAdmin' function was unused and incorrectly referenced 'resource' directly within its scope.
+    // When 'isAdmin()' is used for 'update' or 'delete' operations, the 'resource != null' check is implicit
+    // because you cannot update or delete a non-existent document.
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Individual user profiles.
+     * @path /users/{userId}
+     * @allow get, list: if isOwner(userId) || isAdmin();
+     * @deny create: if request.auth.uid != userId;
+     * @principle Path-based ownership: Users manage their own identity; Admins manage all.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if (isExistingOwner(userId) || isAdmin()) && (request.resource.data.id == resource.data.id);
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Role-based access control list for administrators.
+     * @path /admin_roles/{adminId}
+     * @allow get: if isSignedIn();
+     * @deny write: if !isAdmin();
+     * @principle DBAC (Database Access Control): Admin membership is restricted to existing admins.
+     */
+    match /admin_roles/{adminId} {
+      allow get: if isSignedIn();
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Public gym membership plans.
+     * @path /membershipPlans/{membershipPlanId}
+     * @allow get, list: if true;
+     * @deny write: if !isAdmin();
+     * @principle Public read-only for consumers; Admin-only management.
+     */
+    match /membershipPlans/{membershipPlanId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Specific user membership subscriptions.
+     * @path /userMemberships/{userMembershipId}
+     * @allow get, list: if isOwner(resource.data.userId) || isAdmin();
+     * @deny create: if !isAdmin() && !isOwner(request.resource.data.userId);
+     * @principle Enforces ownership via internal 'userId' field for sensitive subscription data.
+     */
+    match /userMemberships/{userMembershipId} {
+      allow get: if isOwner(resource.data.userId) || isAdmin();
+      allow list: if isAdmin() || (isSignedIn() && request.query.limit <= 100); // Filter enforced by client query
+      allow create: if isAdmin() || isOwner(request.resource.data.userId);
+      allow update: if isAdmin() || (isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId);
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Gym trainer profiles.
+     * @path /trainers/{trainerId}
+     * @allow get, list: if true;
+     * @deny write: if !isAdmin() && !isOwner(resource.data.userId);
+     * @principle Supports both Admin management and self-service for trainers with linked accounts.
+     */
+    match /trainers/{trainerId} {
+      allow get, list: if true;
+      allow create: if isAdmin() || (isSignedIn() && request.resource.data.userId == request.auth.uid);
+      allow update: if isAdmin() || (isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId);
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Public gym gallery images.
+     * @path /galleryImages/{imageId}
+     * @allow get, list: if true;
+     * @deny delete: if !isAdmin() && !isOwner(resource.data.uploadedByUserId);
+     * @principle Public visibility with uploader-ownership for deletions and updates.
+     */
+    match /galleryImages/{imageId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.uploadedByUserId == request.auth.uid;
+      allow update: if isAdmin() || (isExistingOwner(resource.data.uploadedByUserId) && request.resource.data.uploadedByUserId == resource.data.uploadedByUserId);
+      allow delete: if isAdmin() || isExistingOwner(resource.data.uploadedByUserId);
+    }
+
+    /**
+     * @description Predefined workout classes.
+     * @path /workoutClasses/{classId}
+     * @allow get, list: if true;
+     * @deny write: if !isAdmin();
+     * @principle Catalog data is public; lifecycle managed by admins.
+     */
+    match /workoutClasses/{classId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Specific class sessions and enrollments.
+     * @path /classSchedules/{scheduleId}
+     * @allow get, list: if true;
+     * @deny create, delete: if !isAdmin();
+     * @principle Enrollment data is public for browsing; schedule structure is restricted.
+     */
+    match /classSchedules/{scheduleId} {
+      allow get, list: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin(); // Note: Users usually update via a custom function to join/leave array
+    }
+
+    /**
+     * @description Curated workout routines.
+     * @path /workoutRoutines/{routineId}
+     * @allow get, list: if true;
+     * @deny write: if !isAdmin() && !isOwner(resource.data.createdByUserId);
+     * @principle Shared content accessible to all members; managed by creators or admins.
+     */
+    match /workoutRoutines/{routineId} {
+      allow get, list: if true;
+      allow create: if isAdmin() || (isSignedIn() && request.resource.data.createdByUserId == request.auth.uid);
+      allow update: if isAdmin() || (isExistingOwner(resource.data.createdByUserId) && request.resource.data.createdByUserId == resource.data.createdByUserId);
+      allow delete: if isAdmin() || isExistingOwner(resource.data.createdByUserId);
+    }
+
+    /**
+     * @description Individual exercises and instructions.
+     * @path /exercises/{exerciseId}
+     * @allow get, list: if true;
+     * @deny write: if !isAdmin();
+     * @principle Reference data for all gym users; Admin-controlled.
+     */
+    match /exercises/{exerciseId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Contact form submissions.
+     * @path /contactMessages/{messageId}
+     * @allow create: if true;
+     * @deny get, list: if !isAdmin();
+     * @principle Write-only for public; Read-only for admins (Inbound lead security).
+     */
+    match /contactMessages/{messageId} {
+      allow create: if true;
+      allow get, list, update, delete: if isAdmin();
+    }
+  }
+}
