@@ -1,4 +1,3 @@
-
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -6,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 const plans = [
   {
     name: "Basic",
-    price: "$29",
+    price: "₹1,499",
     period: "per month",
     description: "Perfect for beginners getting started with fitness.",
     features: [
@@ -21,7 +20,7 @@ const plans = [
   },
   {
     name: "Premium",
-    price: "$59",
+    price: "₹2,999",
     period: "per month",
     description: "Our most popular plan for regular gym-goers.",
     features: [
@@ -37,7 +36,7 @@ const plans = [
   },
   {
     name: "Elite",
-    price: "$99",
+    price: "₹4,999",
     period: "per month",
     description: "For those who want the absolute best experience.",
     features: [
