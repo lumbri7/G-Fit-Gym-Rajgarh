@@ -1,24 +1,54 @@
-
 "use client"
 
-import { UserCircle, Calendar, Trophy, Zap, Activity, Dumbbell, ArrowUpRight } from 'lucide-react';
+import React from 'react';
+import { UserCircle, Calendar, Trophy, Zap, Activity, Dumbbell, ArrowUpRight, ShieldCheck, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AIRecommender } from '@/components/ai-recommender';
+import { useUser, useDoc, useMemoFirebase, useFirestore } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
 
 export default function DashboardPage() {
+  const { user, isUserLoading } = useUser();
+  const db = useFirestore();
+
+  const adminRef = useMemoFirebase(() => user ? doc(db, 'admin_roles', user.uid) : null, [db, user]);
+  const { data: adminRole, isLoading: isAdminLoading } = useDoc(adminRef);
+
+  const handlePromoteAdmin = () => {
+    if (!user) return;
+    setDoc(doc(db, 'admin_roles', user.uid), {
+      userId: user.uid,
+      grantedAt: new Date().toISOString(),
+      role: 'admin'
+    });
+  };
+
+  if (isUserLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-64px)]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-[calc(100vh-64px)] py-12 bg-secondary/20">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
           <div className="space-y-2">
-            <h1 className="text-4xl font-headline">Welcome back, <span className="text-primary italic">Alex</span>!</h1>
+            <h1 className="text-4xl font-headline">Welcome back, <span className="text-primary italic">{user?.displayName?.split(' ')[0] || 'Warrior'}</span>!</h1>
             <p className="text-muted-foreground">You've hit your workout streak for 5 days. Keep it up!</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
+             {!adminRole && !isAdminLoading && (
+               <Button variant="outline" className="gap-2 border-accent text-accent hover:bg-accent/10" onClick={handlePromoteAdmin}>
+                  <ShieldCheck className="h-4 w-4" /> Setup Admin Access
+               </Button>
+             )}
              <Button variant="outline" size="sm" className="gap-2">
                 <Calendar className="h-4 w-4" /> Schedule
              </Button>
@@ -133,7 +163,7 @@ export default function DashboardPage() {
               </div>
               <CardContent className="pt-12 pb-6 px-6">
                 <div className="mb-6">
-                  <h3 className="text-xl font-bold">Alex Thompson</h3>
+                  <h3 className="text-xl font-bold">{user?.displayName || 'Fitness Member'}</h3>
                   <p className="text-sm text-muted-foreground">Pro Member since 2022</p>
                 </div>
                 <div className="space-y-4">
