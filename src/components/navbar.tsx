@@ -1,12 +1,16 @@
+
 "use client"
 
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Dumbbell, UserCircle } from "lucide-react"
+import { Menu, X, Dumbbell, UserCircle, ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { useUser, useDoc, useMemoFirebase } from "@/firebase"
+import { doc } from "firebase/firestore"
+import { useFirestore } from "@/firebase"
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -19,6 +23,12 @@ const navItems = [
 export function Navbar() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = React.useState(false)
+  const { user } = useUser()
+  const db = useFirestore()
+
+  const adminRef = useMemoFirebase(() => user ? doc(db, 'admin_roles', user.uid) : null, [db, user])
+  const { data: adminRole } = useDoc(adminRef)
+  const isAdmin = !!adminRole
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -42,13 +52,36 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
+          
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-primary flex items-center gap-1 text-accent",
+                pathname?.startsWith("/admin") ? "text-accent" : "text-muted-foreground"
+              )}
+            >
+              <ShieldCheck className="h-4 w-4" /> Admin
+            </Link>
+          )}
+
           <div className="flex items-center gap-4 ml-4">
-            <Link href="/login">
-              <Button variant="ghost" size="sm">Login</Button>
-            </Link>
-            <Link href="/signup">
-              <Button size="sm">Get Started</Button>
-            </Link>
+            {user ? (
+              <Link href="/dashboard">
+                <Button variant="ghost" size="sm" className="gap-2">
+                  <UserCircle className="h-4 w-4" /> Dashboard
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link href="/login">
+                  <Button variant="ghost" size="sm">Login</Button>
+                </Link>
+                <Link href="/signup">
+                  <Button size="sm">Get Started</Button>
+                </Link>
+              </>
+            )}
           </div>
         </nav>
 
@@ -75,14 +108,34 @@ export function Navbar() {
                     {item.label}
                   </Link>
                 ))}
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      "text-lg font-medium transition-colors hover:text-accent flex items-center gap-2",
+                      pathname?.startsWith("/admin") ? "text-accent" : "text-muted-foreground"
+                    )}
+                  >
+                    <ShieldCheck className="h-5 w-5" /> Admin Panel
+                  </Link>
+                )}
               </nav>
               <div className="flex flex-col gap-4 mt-auto">
-                <Link href="/login" onClick={() => setIsOpen(false)}>
-                  <Button variant="outline" className="w-full">Login</Button>
-                </Link>
-                <Link href="/signup" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full">Sign Up</Button>
-                </Link>
+                {user ? (
+                  <Link href="/dashboard" onClick={() => setIsOpen(false)}>
+                    <Button className="w-full">Go to Dashboard</Button>
+                  </Link>
+                ) : (
+                  <>
+                    <Link href="/login" onClick={() => setIsOpen(false)}>
+                      <Button variant="outline" className="w-full">Login</Button>
+                    </Link>
+                    <Link href="/signup" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full">Sign Up</Button>
+                    </Link>
+                  </>
+                )}
               </div>
             </SheetContent>
           </Sheet>
