@@ -4,13 +4,14 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Dumbbell, UserCircle, ShieldCheck } from "lucide-react"
+import { Menu, X, Dumbbell, UserCircle, ShieldCheck, LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { useUser, useDoc, useMemoFirebase } from "@/firebase"
+import { useUser, useDoc, useMemoFirebase, useAuth } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { useFirestore } from "@/firebase"
+import { signOut } from "firebase/auth"
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -24,11 +25,16 @@ export function Navbar() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = React.useState(false)
   const { user } = useUser()
+  const auth = useAuth()
   const db = useFirestore()
 
   const adminRef = useMemoFirebase(() => user ? doc(db, 'admin_roles', user.uid) : null, [db, user])
   const { data: adminRole } = useDoc(adminRef)
   const isAdmin = !!adminRole
+
+  const handleSignOut = () => {
+    signOut(auth);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -53,6 +59,18 @@ export function Navbar() {
             </Link>
           ))}
           
+          {user && (
+            <Link
+              href="/dashboard"
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-primary",
+                pathname === "/dashboard" ? "text-primary" : "text-muted-foreground"
+              )}
+            >
+              Dashboard
+            </Link>
+          )}
+
           {isAdmin && (
             <Link
               href="/admin"
@@ -67,11 +85,16 @@ export function Navbar() {
 
           <div className="flex items-center gap-4 ml-4">
             {user ? (
-              <Link href="/dashboard">
-                <Button variant="ghost" size="sm" className="gap-2">
-                  <UserCircle className="h-4 w-4" /> Dashboard
+              <div className="flex items-center gap-2">
+                <Link href="/dashboard">
+                  <Button variant="ghost" size="sm" className="gap-2">
+                    <UserCircle className="h-4 w-4" /> Profile
+                  </Button>
+                </Link>
+                <Button variant="ghost" size="icon" onClick={handleSignOut} title="Logout">
+                  <LogOut className="h-4 w-4 text-muted-foreground" />
                 </Button>
-              </Link>
+              </div>
             ) : (
               <>
                 <Link href="/login">
@@ -108,6 +131,18 @@ export function Navbar() {
                     {item.label}
                   </Link>
                 ))}
+                {user && (
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      "text-lg font-medium transition-colors hover:text-primary",
+                      pathname === "/dashboard" ? "text-primary" : "text-muted-foreground"
+                    )}
+                  >
+                    Dashboard
+                  </Link>
+                )}
                 {isAdmin && (
                   <Link
                     href="/admin"
@@ -123,9 +158,12 @@ export function Navbar() {
               </nav>
               <div className="flex flex-col gap-4 mt-auto">
                 {user ? (
-                  <Link href="/dashboard" onClick={() => setIsOpen(false)}>
-                    <Button className="w-full">Go to Dashboard</Button>
-                  </Link>
+                  <>
+                    <Link href="/dashboard" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full">Go to Dashboard</Button>
+                    </Link>
+                    <Button variant="outline" className="w-full" onClick={handleSignOut}>Logout</Button>
+                  </>
                 ) : (
                   <>
                     <Link href="/login" onClick={() => setIsOpen(false)}>
